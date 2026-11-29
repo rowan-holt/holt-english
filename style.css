@@ -3,6 +3,7 @@
 --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}   /* 1121 사용자: 웹 메뉴마다 로고가 옆으로 움직임 — 짧은 쪽(스크롤 막대 없음)과 긴 쪽 폭 차이. 막대 자리를 늘 비워 둠 */
+html,body{overflow-x:clip}   /* 1129 사용자: 모바일에서 화면이 옆으로 움직임 — 구글 전폭 광고(full-width-responsive)가 화면 폭보다 넓게 펼쳐짐. 가로 넘침은 잘라 냄(clip이라 sticky 머리말은 그대로) */
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;
 word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit;text-decoration:none}
