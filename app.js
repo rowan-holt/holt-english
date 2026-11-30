@@ -200,7 +200,7 @@ addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{up
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(HADC&&!sessionStorage.getItem('holt-swr')){try{sessionStorage.setItem('holt-swr','1')}catch(e){}location.reload()}})}
 function verCheck(){var m=document.querySelector('meta[name="holt-v"]');if(!m||!window.fetch)return;if(SWR_())SWR_().update().catch(function(){});
 fetch('/v.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var k='holt-rv-'+j.v;
-if(j.v&&j.v!==m.content&&!sessionStorage.getItem(k)){try{sessionStorage.setItem(k,'1')}catch(e){}location.reload()}}).catch(function(){})}
+if(j.v&&j.v!==m.content&&j.c!==m.content&&!sessionStorage.getItem(k)){try{sessionStorage.setItem(k,'1')}catch(e){}location.reload()}}).catch(function(){})}
 function SWR_(){return typeof SWR!=='undefined'?SWR:null}
 addEventListener('pageshow',function(e){if(e.persisted)verCheck()});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')verCheck()});
